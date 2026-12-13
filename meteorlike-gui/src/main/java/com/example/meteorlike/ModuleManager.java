@@ -11,6 +11,9 @@ public final class ModuleManager {
     public static Module maceSmash, noCooldown, extraReach, maceSwap;
     public static Module.Num smashHeight, reachAmount;
     public static Module.Bool smashAirOnly, swapBack;
+    public static Module spearLunge, spearReach, spearOneTap;
+    public static Module.Num lungeMult, lungeBase, spearExtra, oneTapDamage;
+    public static Module.Bool spearWalls;
 
     public static void init() {
         Module watermark = add(new Module("Watermark", "Shows a client watermark.", Category.HUD));
@@ -44,6 +47,18 @@ public final class ModuleManager {
 
         maceSwap = add(new Module("MaceSwap", "Swap to a hotbar Mace on attack, then back.", Category.COMBAT));
         swapBack = maceSwap.bool("Swap back", true);
+
+        // ---- Spear (singleplayer only) ----
+        spearLunge = add(new Module("SpearLunge", "Lunge level x multiplier dash (needs a Lunge spear).", Category.SPEAR));
+        lungeMult = spearLunge.num("Multiplier", 10, 1, 30, 1);
+        lungeBase = spearLunge.num("Speed per level", 0.3, 0.1, 1.0, 0.05);
+
+        spearReach = add(new Module("SpearReach", "Huge spear reach + hit through walls.", Category.SPEAR));
+        spearExtra = spearReach.num("Extra blocks", 60, 1, 61, 1);
+        spearWalls = spearReach.bool("Through walls", true);
+
+        spearOneTap = add(new Module("SpearOneTap", "Spear hits deal huge damage.", Category.SPEAR));
+        oneTapDamage = spearOneTap.num("Damage", 200, 20, 1000, 20);
 
         // Example module with settings, copy this to add your own.
         Module example = add(new Module("Example", "Demo module with settings.", Category.MISC));

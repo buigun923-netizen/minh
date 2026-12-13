@@ -103,8 +103,8 @@ public final class MaceFeatures {
 
     // ---------------- server (integrated) side ----------------
     private static void onServerAttack(ServerPlayer p) {
-        if (!p.getMainHandItem().is(Items.MACE)) return;
         if (ModuleManager.noCooldown.enabled) fillCooldown(p);
+        if (!p.getMainHandItem().is(Items.MACE)) return;
 
         if (ModuleManager.maceSmash.enabled) {
             if (ModuleManager.smashAirOnly.value && p.onGround()) return;

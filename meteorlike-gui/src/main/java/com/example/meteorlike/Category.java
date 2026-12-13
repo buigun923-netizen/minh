@@ -2,6 +2,7 @@ package com.example.meteorlike;
 
 public enum Category {
     COMBAT("Combat"),
+    SPEAR("Spear"),
     HUD("HUD"),
     MISC("Misc");
 
