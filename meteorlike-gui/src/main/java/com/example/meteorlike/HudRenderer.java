@@ -11,7 +11,6 @@ import java.util.List;
 public final class HudRenderer {
     public static void render(GuiGraphicsExtractor g) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
         Font font = mc.font;
 
         int y = 4;
