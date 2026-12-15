@@ -25,7 +25,7 @@ public final class ChatMsg {
 
     private static void send(MutableComponent msg) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null) mc.player.displayClientMessage(msg, false);
+        if (mc.player != null) mc.player.sendSystemMessage(msg);
     }
 
     public static void info(String text) {
