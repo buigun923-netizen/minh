@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "custom_mod",
+  "id": "meteorlike_gui",
   "version": "${version}",
   "name": "custom_mod",
   "description": "A Meteor-style draggable ClickGUI with HUD modules.",
   "license": "MIT",
   "environment": "client",
-  "entrypoints": { "client": ["com.example.custom.CustomMod"] },
+  "entrypoints": { "client": ["com.example.meteorlike.MeteorLikeClient"] },
   "depends": {
     "fabricloader": ">=0.19.1",
     "minecraft": "~26.2",
