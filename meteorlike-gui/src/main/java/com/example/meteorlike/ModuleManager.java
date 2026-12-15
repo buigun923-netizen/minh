@@ -11,7 +11,8 @@ public final class ModuleManager {
     public static Module maceSmash, noCooldown, extraReach, maceSwap;
     public static Module.Num smashHeight, reachAmount;
     public static Module.Bool smashAirOnly, swapBack;
-    public static Module spearLunge, spearReach, spearOneTap;
+    public static Module spearLunge, spearReach, spearOneTap, oldCombat;
+    public static Module.Bool oldClear;
     public static Module.Num lungeMult, lungeBase, spearExtra, oneTapDamage;
     public static Module.Bool spearWalls;
 
@@ -47,6 +48,9 @@ public final class ModuleManager {
 
         maceSwap = add(new Module("MaceSwap", "Swap to a hotbar Mace on attack, then back.", Category.COMBAT));
         swapBack = maceSwap.bool("Swap back", true);
+
+        oldCombat = add(new Module("OldCombat", "1.8-style PvP: no attack cooldown on any item (singleplayer).", Category.COMBAT));
+        oldClear = oldCombat.bool("Clear item cooldowns", true);
 
         // ---- Spear (singleplayer only) ----
         spearLunge = add(new Module("SpearLunge", "Lunge level x multiplier dash (needs a Lunge spear).", Category.SPEAR));

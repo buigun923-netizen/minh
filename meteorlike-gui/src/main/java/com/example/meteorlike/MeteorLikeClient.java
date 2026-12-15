@@ -19,6 +19,7 @@ public class MeteorLikeClient implements ClientModInitializer {
         ModuleManager.init();
         MaceFeatures.register();
         SpearFeatures.register();
+        OldCombat.register();
 
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.meteorlike.open_gui", InputConstants.Type.KEYSYM,
