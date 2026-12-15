@@ -13,6 +13,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class MeteorLikeClient implements ClientModInitializer {
     public static KeyMapping openGui;
+    private static boolean welcomed;
 
     @Override
     public void onInitializeClient() {
@@ -22,10 +23,12 @@ public class MeteorLikeClient implements ClientModInitializer {
         OldCombat.register();
 
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.meteorlike.open_gui", InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
+                "key.meteorlike.open_gui_f12", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F12, KeyMapping.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (mc.player == null) welcomed = false;
+            else if (!welcomed) { welcomed = true; ChatMsg.info("Loaded. Press F12 to open the ClickGUI."); }
             while (openGui.consumeClick()) {
                 if (mc.gui.screen() == null) mc.gui.setScreen(new ClickGuiScreen());
             }

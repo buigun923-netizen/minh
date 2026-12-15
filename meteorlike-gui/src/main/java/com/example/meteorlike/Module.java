@@ -16,7 +16,7 @@ public class Module {
         this.name = name; this.description = description; this.category = category;
     }
 
-    public void toggle() { enabled = !enabled; }
+    public void toggle() { enabled = !enabled; ChatMsg.toggle(this); }
 
     public Bool bool(String n, boolean def) { Bool b = new Bool(n, def); settings.add(b); return b; }
     public Num num(String n, double def, double min, double max, double step) {

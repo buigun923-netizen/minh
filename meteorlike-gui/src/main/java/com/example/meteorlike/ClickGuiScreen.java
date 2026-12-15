@@ -156,7 +156,7 @@ public class ClickGuiScreen extends net.minecraft.client.gui.screens.Screen {
 
     @Override
     public boolean keyPressed(KeyEvent e) {
-        if (e.key() == GLFW.GLFW_KEY_RIGHT_SHIFT) { onClose(); return true; }
+        if (e.key() == GLFW.GLFW_KEY_F12) { onClose(); return true; }
         return super.keyPressed(e);
     }
 
