@@ -12,7 +12,8 @@ public final class ModuleManager {
     public static Module.Num smashHeight, reachAmount;
     public static Module.Bool smashAirOnly, swapBack;
     public static Module spearLunge, spearReach, spearOneTap, oldCombat;
-    public static Module.Bool oldClear;
+    public static Module.Bool oldClear, oldNoDelay, oldBlock;
+    public static Module.Num oldBlockTaken;
     public static Module.Num lungeMult, lungeBase, spearExtra, oneTapDamage;
     public static Module.Bool spearWalls;
 
@@ -51,6 +52,9 @@ public final class ModuleManager {
 
         oldCombat = add(new Module("OldCombat", "1.8-style PvP: no attack cooldown on any item (singleplayer).", Category.COMBAT));
         oldClear = oldCombat.bool("Clear item cooldowns", true);
+        oldBlock = oldCombat.bool("Sword block (hold RMB)", true);
+        oldBlockTaken = oldCombat.num("Damage taken blocking", 0.5, 0.0, 1.0, 0.05);
+        oldNoDelay = oldCombat.bool("No hit delay", false);
 
         // ---- Spear (singleplayer only) ----
         spearLunge = add(new Module("SpearLunge", "Lunge level x multiplier dash (needs a Lunge spear).", Category.SPEAR));
