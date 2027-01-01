@@ -12,9 +12,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '9.5.1'
-      - run: gradle build --stacktrace
+      - name: Find project and build
+        run: |
+          if [ -z "$(find . -name settings.gradle)" ]; then
+            for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
+          fi
+          file=$(find . -name settings.gradle | head -n 1)
+          if [ -z "$file" ]; then
+            echo "settings.gradle is not in this repository. Files found:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          cd "$(dirname "$file")"
+          gradle build --stacktrace
       - uses: actions/upload-artifact@v6
         with:
           name: orbital-mod
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
           if-no-files-found: error
