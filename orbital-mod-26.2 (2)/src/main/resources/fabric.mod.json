@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "orbital",
+  "version": "${version}",
+  "name": "Orbital Cannons",
+  "description": "Call down strikes from orbit.",
+  "environment": "*",
+  "entrypoints": { "main": ["com.example.orbital.OrbitalMod"] },
+  "depends": { "fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
+}
